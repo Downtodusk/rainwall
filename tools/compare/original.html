@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Test page: runs the original WE wallpaper with a virtual clock for a fixed
+     number of 60 Hz frames, so screenshots can be compared with the native
+     port. Serve /home/js/tmpConversation over http and open
+     /rainwall/tools/compare/original.html?frames=600#slide-1 -->
+<html><head><meta charset="UTF-8">
+<base href="/raindrop/1595037011/">
+<link rel="stylesheet" href="css/normalize.css"><link rel="stylesheet" href="css/demo.css"><link rel="stylesheet" href="css/style1.css">
+<style>.slideshow__nav{display:none!important}</style>
+<script>
+(function(){
+  var now = 1000000, q = [];
+  Date.now = function(){ return now; };
+  if (window.performance) performance.now = function(){ return now; };
+  window.requestAnimationFrame = function(cb){ q.push(cb); return q.length; };
+  var frames = +(new URLSearchParams(location.search).get('frames') || 600);
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      for (var i = 0; i < frames; i++) { now += 1000/60; var c = q.splice(0); for (var j = 0; j < c.length; j++) c[j](now); }
+      document.title = 'done';
+    }, 300);
+  });
+})();
+</script></head>
+<body class="demo-1"><div class="image-preload">
+<img src="img/drop-color.png"><img src="img/drop-alpha.png">
+<img src="img/weather/texture-rain-fg.png"><img src="img/weather/texture-rain-bg.png">
+<img src="img/weather/texture-sun-fg.png"><img src="img/weather/texture-sun-bg.png">
+<img src="img/weather/texture-fallout-fg.png"><img src="img/weather/texture-fallout-bg.png">
+<img src="img/weather/texture-drizzle-fg.png"><img src="img/weather/texture-drizzle-bg.png">
+</div><div class="container"><div class="slideshow">
+<canvas width="1" height="1" id="container" style="position:absolute"></canvas>
+<div class="slide" id="slide-1" data-weather="rain"></div>
+<div class="slide" id="slide-2" data-weather="drizzle"></div>
+<div class="slide" id="slide-3" data-weather="sunny"></div>
+<div class="slide" id="slide-5" data-weather="storm"></div>
+<div class="slide" id="slide-4" data-weather="fallout"></div>
+<nav class="slideshow__nav">
+<a class="nav-item" href="#slide-3"></a><a class="nav-item" href="#slide-2"></a><a class="nav-item" href="#slide-1"></a><a class="nav-item" href="#slide-5"></a><a class="nav-item" href="#slide-4"></a>
+</nav></div></div>
+<script src="js/index.min.js"></script>
+</body></html>
